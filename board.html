@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Echo Lane · Live leaderboard</title>
+  </head>
+  <body class="board">
+    <header>
+      <h1>ECHO&nbsp;LANE <span>today's leaderboard</span></h1>
+      <p id="day"></p>
+    </header>
+    <main>
+      <section class="now" aria-live="polite">
+        <h2>Now at the booth</h2>
+        <p id="now-status">Waiting for the game tab…</p>
+        <p id="now-detail" class="dim"></p>
+      </section>
+      <section class="best">
+        <h2>Daily high score</h2>
+        <p id="best-score">–</p>
+        <p id="best-who" class="dim"></p>
+      </section>
+      <section class="table">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Player</th><th>Score</th><th>Accuracy</th><th>Avg pick</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="dim">No scores yet today.</p>
+      </section>
+    </main>
+    <footer class="dim">Stored only in this browser. Works offline. Players are anonymous numbers that restart daily.</footer>
+    <script type="module" src="/src/board.ts"></script>
+  </body>
+</html>

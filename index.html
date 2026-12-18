@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="description" content="Echo Lane: a 30-second booth game. Track the original dot through identical crossings." />
+    <title>Echo Lane</title>
+  </head>
+  <body class="game">
+    <canvas id="arena" aria-label="Echo Lane game arena"></canvas>
+
+    <section id="attract" class="overlay" aria-live="polite">
+      <h1>ECHO&nbsp;LANE</h1>
+      <ol class="steps">
+        <li><b>Watch</b> the ringed dot.</li>
+        <li>The ring vanishes and identical dots <b>cross paths</b>.</li>
+        <li>Everything freezes. <b>Tap the original.</b></li>
+      </ol>
+      <p class="tag">Accuracy scores first, speed second. Every correct pick makes the next round faster. 30 seconds.</p>
+      <div class="buttons">
+        <button id="play" class="primary" type="button">Play (30 s)</button>
+        <button id="practice" type="button">Practice round</button>
+      </div>
+      <p class="best" id="daily-best"></p>
+      <p class="hint">Mouse or touch · Space = play · P = practice · M = sound · Esc = staff reset</p>
+    </section>
+
+    <section id="results" class="overlay hidden" aria-live="polite">
+      <h2 id="res-title">Time!</h2>
+      <p class="player" id="res-player"></p>
+      <div class="stats">
+        <div><span id="res-score">0</span><small>score</small></div>
+        <div><span id="res-acc">0%</span><small>accuracy</small></div>
+        <div><span id="res-react">–</span><small>avg pick time</small></div>
+      </div>
+      <p class="rank" id="res-rank"></p>
+      <div class="buttons">
+        <button id="next" class="primary" type="button">Next player</button>
+        <button id="real" type="button" class="hidden">Play for real</button>
+      </div>
+      <p class="hint" id="res-countdown"></p>
+    </section>
+
+    <button id="sound" class="corner" type="button" aria-pressed="true">Sound: on</button>
+    <a id="board-link" class="corner left" href="./board.html" target="_blank" rel="noopener">Open leaderboard tab</a>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

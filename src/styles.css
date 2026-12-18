@@ -1,0 +1,114 @@
+:root {
+  --bg: #060a13;
+  --panel: rgba(11, 19, 34, 0.92);
+  --edge: #1c2b47;
+  --text: #e8f1ff;
+  --dim: #7f93b5;
+  --accent: #4fdcff;
+  --cue: #ffb547;
+  --good: #4dff9a;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+
+body.game {
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#arena { position: fixed; inset: 0; display: block; cursor: crosshair; }
+
+.overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 760px);
+  padding: clamp(20px, 4vw, 44px);
+  background: var(--panel);
+  border: 2px solid var(--edge);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.overlay.hidden, .hidden { display: none !important; }
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(40px, 8vw, 84px);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-shadow: 0 0 24px rgba(79, 220, 255, 0.45);
+}
+h2 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 48px); }
+
+.steps { text-align: left; margin: 0 auto 12px; max-width: 520px; font-size: clamp(16px, 2.4vw, 22px); line-height: 1.5; }
+.steps b { color: var(--cue); }
+.tag { color: var(--dim); font-size: clamp(14px, 2vw, 18px); }
+.hint { color: var(--dim); font-size: 14px; margin-top: 16px; }
+.best, .rank { font-size: clamp(16px, 2.4vw, 22px); color: var(--good); }
+.player { color: var(--dim); font-size: 20px; margin: 0 0 12px; }
+
+.buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+button {
+  font: inherit;
+  font-size: clamp(18px, 2.6vw, 24px);
+  font-weight: 700;
+  padding: 14px 28px;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 2px solid var(--edge);
+  background: #121d33;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.primary { background: var(--accent); color: #04121c; border-color: var(--accent); }
+button:focus-visible { outline: 4px solid var(--cue); outline-offset: 3px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.stats div { background: #0e1829; border-radius: 14px; padding: 14px 6px; }
+.stats span { display: block; font-size: clamp(22px, 4vw, 40px); font-weight: 800; }
+.stats small { color: var(--dim); font-size: 14px; }
+
+.corner {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  font-size: 14px;
+  min-height: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--dim);
+  background: rgba(18, 29, 51, 0.8);
+  border: 1px solid var(--edge);
+  text-decoration: none;
+}
+.corner.left { right: auto; left: 10px; }
+body[data-screen='playing'] .corner { display: none; }
+
+/* Leaderboard page */
+body.board { padding: 3vh 4vw; min-height: 100vh; }
+body.board header h1 { font-size: clamp(36px, 6vw, 72px); margin: 0; }
+body.board header h1 span { font-size: 0.4em; color: var(--dim); letter-spacing: 0.02em; }
+body.board main { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+body.board section { background: var(--panel); border: 2px solid var(--edge); border-radius: 20px; padding: 20px 26px; }
+body.board .table { grid-column: 1 / -1; }
+body.board h2 { font-size: 22px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.1em; }
+#now-status { font-size: clamp(22px, 3vw, 36px); margin: 0; }
+#best-score { font-size: clamp(48px, 8vw, 110px); margin: 0; color: var(--cue); font-weight: 800; }
+.dim { color: var(--dim); }
+table { width: 100%; border-collapse: collapse; font-size: clamp(18px, 2.4vw, 30px); }
+th { text-align: left; color: var(--dim); font-size: 0.6em; text-transform: uppercase; letter-spacing: 0.1em; padding-bottom: 8px; }
+td { padding: 8px 0; border-top: 1px solid var(--edge); }
+tr.fresh td { color: var(--good); animation: flash 1.2s ease-out 3; }
+@keyframes flash { 50% { color: var(--cue); } }
+body.board footer { margin-top: 18px; font-size: 14px; }
+@media (max-width: 700px) { body.board main { grid-template-columns: 1fr; } }

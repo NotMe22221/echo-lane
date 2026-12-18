@@ -1,0 +1,107 @@
+# Echo Lane
+
+A 30-second booth game about one skill: **keep your eyes on one target.**
+
+A ring marks the original dot. The ring vanishes, identical dots stream along
+lanes and cross paths, then everything freezes. Click or tap the original. A
+half-second replay shows where it really went. Every correct pick makes the
+next round faster.
+
+Built for the Cloud9 x JetBrains "Sky's The Limit" hackathon, **Category 3:
+Event Mini Game**. Vite + TypeScript + Canvas 2D. There are no runtime
+dependencies, no network calls and no asset files.
+
+## Quick start
+
+Requires Node.js 22.12+ (Vitest 5 needs it; developed on Node 24.18).
+
+```powershell
+npm install
+npm run dev        # http://localhost:5173/  (game)  and /board.html (leaderboard)
+npm test           # 49 Vitest tests
+npm run build      # type-check, then build into dist/
+npm run preview    # serve dist/ on http://localhost:4173/
+```
+
+For WebStorm, open the folder and use the shared run configurations in
+`.run/`. Then follow the debugging exercise in
+[docs/WEBSTORM_EXERCISE.md](docs/WEBSTORM_EXERCISE.md) and log what you
+actually did in [WEBSTORM_LOG.md](WEBSTORM_LOG.md).
+
+## How to play
+
+| | |
+|---|---|
+| **Play** | Button, `Space` or `Enter`. 30-second scored session. |
+| **Practice** | Button or `P`. One slow, unscored 3-dot round. |
+| **Pick** | Click or tap a dot after the freeze. Only the first pick counts. Taps on empty space are ignored. |
+| **Sound** | Corner button or `M`. Generated tones, remembered per browser. |
+| **Staff reset** | `Esc` at any time. Unfinished sessions are discarded. |
+
+Scoring is accuracy first, speed second. A correct pick earns 100 points plus
+up to 10 for speed. A wrong pick or a 5-second timeout costs 60. Over a full
+session the speed bonus can never add up to one extra correct pick. The
+results screen shows score, accuracy, average pick time and today's rank,
+then resets itself after 15 s.
+
+## Booth setup (two monitors, offline)
+
+1. Run `npm run build`, then `npm run preview -- --host 127.0.0.1`.
+2. Monitor 1: open `http://127.0.0.1:4173/` in full screen.
+3. Monitor 2: open `http://127.0.0.1:4173/board.html` in the same browser
+   profile. It shows a live "now at the booth" panel, the daily high score and the top 10.
+
+Scores are stored in `localStorage`, per day. Players are anonymous
+(`P-001`, `P-002`, …) and numbering restarts daily. The board updates through
+`BroadcastChannel` and the `storage` event, so it needs no Wi-Fi. See
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for details and public demo hosting.
+
+## Project layout
+
+```
+src/core/       pure game logic, no DOM: rng, paths (generator + fairness rules), scoring, engine (state machine)
+src/platform/   frame loop (the only timer), score store, tab-to-tab channel, Web Audio tones
+src/render/     Canvas 2D drawing (all art is vector paths)
+src/app.ts      booth controller: attract -> playing -> results -> reset
+src/main.ts     game page wiring;  src/board.ts  leaderboard page
+tests/          Vitest suites
+docs/           methodology, deployment, license checklist, demo outline, WebStorm exercise
+.run/           shared WebStorm run configurations
+```
+
+## Docs
+
+- [Methodology](docs/METHODOLOGY.md): approach, fairness rules and scoring maths
+- [WebStorm debugging exercise](docs/WEBSTORM_EXERCISE.md) and [your log](WEBSTORM_LOG.md)
+- [Deployment and booth setup](docs/DEPLOYMENT.md)
+- [Open-source license checklist](docs/LICENSE_CHECKLIST.md)
+- [90-second demo video outline](docs/DEMO_VIDEO_OUTLINE.md)
+- [AI use log](AI_USE_LOG.md)
+
+## Status: verified vs. not verified
+
+| Item | Status |
+|---|---|
+| `npm test`: 49 tests (deterministic paths, fairness over many seeds, scoring, repeated clicks, timeouts, 20 resets without duplicate timers, storage, tab messaging) | ✅ Passing (run by Claude, 2026-12-17) |
+| `npm run build` | ✅ Succeeds. Output uses relative paths and contains no external URLs. |
+| Built game in a Chromium-based browser via `vite preview` | ✅ Smoke-tested by Claude: full session, results, live board in a second tab, phone-size practice, no console errors. Picks were scripted, not human. |
+| Human play test, fun and difficulty tuning | ⚠️ **Not done** |
+| WebStorm: run configs, debugging exercise | ⚠️ **Not verified.** Written but not opened in WebStorm. WebStorm was not found installed on this machine. |
+| Firefox / Safari, real touch device, real second monitor, network unplugged | ⚠️ **Not tested** |
+| Long soak run (hours) on booth hardware | ⚠️ **Not tested** (the 20-reset test is the only stress check) |
+| Generated tones (audible) | ⚠️ **Not listened to** |
+| Public repo, deployment, YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
+
+## Known limitations
+
+- On portrait phones the 16:9 arena gets small. A landscape tablet or monitor is the intended booth device.
+- Scores live in one browser profile. Clearing site data clears the board.
+  A private window has its own separate storage.
+
+## JetBrains tooling
+
+_To be written from [WEBSTORM_LOG.md](WEBSTORM_LOG.md) after you have used WebStorm. Do not fill this in ahead of time._
+
+## License
+
+MIT. See [LICENSE](LICENSE).
