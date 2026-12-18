@@ -82,3 +82,17 @@ Not done or not verified:
      machine was busy. It now checks the same bounds in about 25 ms.
 - Wrote `docs/SUBMISSION_CHECKLIST.md` and `docs/KEY_FUNCTIONS.md`.
 - 51/51 tests pass and the build passes. Not pushed.
+
+## 2026-12-17 (later): GitHub Pages demo, at the user's request
+
+- Looked up the current major versions of the official Pages actions. Added
+  `.github/workflows/pages.yml`, which runs tests, then the build, then the deploy.
+- Enabled Pages for the repo through the GitHub API with source set to Actions.
+- Pushed. The run succeeded (build job and deploy job). The game,
+  `board.html` and `favicon.svg` all return HTTP 200.
+- On https://notme22221.github.io/echo-lane/, in Claude's built-in browser:
+  - The fresh visit showed no scores, and the page made no requests to other sites.
+  - A scripted 7-round session reached the results screen.
+  - The board tab updated live, with no console errors.
+- That test score exists only in Claude's browser storage, not on the site.
+- Not verified: human play on the hosted demo, other browsers, mobile devices.

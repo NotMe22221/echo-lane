@@ -21,7 +21,7 @@ Key: ✅ done and verified · 🟡 done, but you must check it · ⬜ still your
 | Requirement | Status | Evidence |
 |---|---|---|
 | Built using at least one JetBrains tool (WebStorm counts) | ⬜ **Blocking** | Do `docs/WEBSTORM_EXERCISE.md` and fill in `WEBSTORM_LOG.md`. Commit the `.idea/` folder WebStorm creates (rules encourage it) |
-| **Working project:** a working demo link (this is a website) | ⬜ | Deploy with `docs/DEPLOYMENT.md` §B, then check it by hand |
+| **Working project:** a working demo link (this is a website) | 🟡 | https://notme22221.github.io/echo-lane/ (GitHub Pages, deployed 2026-12-17; Claude played a scripted full session there). **Open it yourself and play once with your own hands** |
 | **Code repository** on GitHub, GitLab or Bitbucket, with all source, assets and run instructions | 🟡 | https://github.com/NotMe22221/echo-lane. `README.md` covers setup. **Push the latest local commits** |
 | Repository **public** with an **open-source license** detected in About | ✅ | Repo is public; GitHub API reports MIT (2026-12-17) |
 | **Demo video:** public YouTube, under 3 min, shows the project working on its device | ⬜ | Outline in `docs/DEMO_VIDEO_OUTLINE.md` |
@@ -30,7 +30,7 @@ Key: ✅ done and verified · 🟡 done, but you must check it · ⬜ still your
 | **Methodology write-up** | ✅ | `docs/METHODOLOGY.md` |
 | **Tooling explanation:** which JetBrains tools and what each did | ⬜ **Blocking** | Write it from `WEBSTORM_LOG.md` only. The README section is left empty on purpose |
 | All materials in English | ✅ | All docs are in English |
-| Project free to test until judging ends (Feb 3, 2027) | ⬜ | Keep the demo and repo up |
+| Project free to test until judging ends (Feb 3, 2027) | 🟡 | Demo and repo are public. Keep them up and don't break `main`; a failing test blocks the deploy |
 
 ## Category 3 brief
 
@@ -64,7 +64,7 @@ one of those tools, and write about that.
 
 ## Before you press Submit
 
-- [ ] Push the latest commits, then reload the repo page
+- [ ] Push the latest commits, then reload the repo page; check that the Actions deploy is green
 - [ ] Demo link opens in a private window, and a full session plays
 - [ ] The YouTube link plays while logged out
 - [ ] Every number in the description and video is still true (test count is 51 as of 2026-12-17)

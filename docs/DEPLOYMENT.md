@@ -1,9 +1,9 @@
 # Deployment and booth setup
 
-> **Status:** the public repo exists (https://github.com/NotMe22221/echo-lane).
-> **No site has been deployed.** The steps below are instructions for you. The
-> only things verified are `npm run build` and serving `dist/` locally with
-> `vite preview`.
+> **Status:** the public repo exists (https://github.com/NotMe22221/echo-lane)
+> and the demo is live on GitHub Pages (https://notme22221.github.io/echo-lane/).
+> The offline booth setup (section A) has only been checked with `vite preview`
+> on one machine, not on real booth hardware.
 
 ## A. Offline booth laptop (the main target)
 
@@ -33,57 +33,20 @@ The rules ask for a working demo link for a website, a public open-source
 repository (GitHub, GitLab or Bitbucket), and a public YouTube video. Any
 static host works, because `vite.config.ts` uses `base: './'` and every asset path is relative.
 
-### GitHub Pages (via Actions)
+### GitHub Pages (set up)
 
-1. Done: the public repository exists. Push any newer local commits first (`git push`).
-2. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Add `.github/workflows/pages.yml` with the content below, then commit and push.
-   This file is not created in the repo for you, so that nothing deploys by accident.
+Live demo: **https://notme22221.github.io/echo-lane/**. The leaderboard is at
+`.../board.html`.
 
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: true
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-The action versions above are what was current when this was written. Check
-for newer major versions before you use it.
-
-4. The demo will be at `https://<user>.github.io/<repo>/`. The leaderboard will
-   be at `.../board.html`.
+- `.github/workflows/pages.yml` runs on every push to `main`. It runs
+  `npm ci`, `npm test` and `npm run build`, then deploys `dist/`. If a test
+  fails, nothing deploys.
+- Pages is set to **Source: GitHub Actions** in the repo settings.
+- The first deploy succeeded on 2026-12-17. Action versions are checkout v7,
+  setup-node v7, configure-pages v6, upload-pages-artifact v5 and deploy-pages v5.
+- To redeploy, push to `main`, or use **Actions → Deploy demo to GitHub Pages → Run workflow**.
+- Scores on the hosted demo live in each visitor's own browser. Nothing is
+  shared between visitors, and every new visitor starts with an empty board.
 
 ### Other static hosts (pick one)
 

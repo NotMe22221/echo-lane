@@ -1,5 +1,7 @@
 # Echo Lane
 
+**Play the demo:** https://notme22221.github.io/echo-lane/ · **Leaderboard (open in a second tab):** https://notme22221.github.io/echo-lane/board.html
+
 A 30-second booth game about one skill: **keep your eyes on one target.**
 
 A ring marks the original dot. The ring vanishes, identical dots stream along
@@ -94,7 +96,8 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 | Long soak run (hours) on booth hardware | ⚠️ **Not tested** (the 20-reset test is the only stress check) |
 | Generated tones (audible) | ⚠️ **Not listened to** |
 | Public repo with MIT license detected | ✅ https://github.com/NotMe22221/echo-lane (pushed at your request on 2026-12-17; later local commits may not be pushed yet) |
-| Public demo deployment, YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
+| Public demo on GitHub Pages | ✅ https://notme22221.github.io/echo-lane/ deployed by the `pages.yml` workflow (tests + build + deploy) on 2026-12-17. Claude played a full session there; the board tab updated live and there were no console errors. |
+| YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
 
 ## Known limitations
 
