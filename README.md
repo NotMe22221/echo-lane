@@ -91,7 +91,7 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 | `npm run build` | ✅ Succeeds. Output uses relative paths and contains no external URLs. |
 | Built game in a Chromium-based browser via `vite preview` | ✅ Smoke-tested by Claude: full session, results, live board in a second tab, phone-size practice, no console errors. Picks were scripted, not human. |
 | Human play test, fun and difficulty tuning | ⚠️ **Not done** |
-| WebStorm: run configs, debugging exercise | ⚠️ **Not verified.** Written but not opened in WebStorm. WebStorm was not found installed on this machine. |
+| WebStorm: run configs, debugging exercise | ⚠️ **Not verified.** WebStorm 2026.3.2 is installed (2026-12-17) and was opened on this folder, stopping at the User Agreement. Nothing past that has been checked, and WebStorm has not been used for development yet. |
 | Firefox / Safari, real touch device, real second monitor, network unplugged | ⚠️ **Not tested** |
 | Long soak run (hours) on booth hardware | ⚠️ **Not tested** (the 20-reset test is the only stress check) |
 | Generated tones (audible) | ⚠️ **Not listened to** |

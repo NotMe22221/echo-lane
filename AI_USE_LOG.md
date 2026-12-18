@@ -96,3 +96,17 @@ Not done or not verified:
   - The board tab updated live, with no console errors.
 - That test score exists only in Claude's browser storage, not on the site.
 - Not verified: human play on the hosted demo, other browsers, mobile devices.
+
+## 2026-12-17 (later): WebStorm installed, at the user's request
+
+- Looked up the latest release via JetBrains' release API: WebStorm 2026.3.2,
+  build 263.9005.87.
+- Downloaded `WebStorm-2026.3.2.exe` (978 MB) from download.jetbrains.com. The
+  SHA-256 matches JetBrains' published `.sha256`, and the Authenticode
+  signature is valid (JetBrains s.r.o.).
+- Ran a silent install from the user's own terminal. The user approved the
+  Windows admin prompt. Installed to `C:\Program Files\JetBrains\WebStorm 2026.3.2`.
+- Launched WebStorm on the EchoLane folder. It opened at the User Agreement.
+  Claude did not accept the agreement, sign in or activate anything; those steps are the user's.
+- This is installation only. **Claude has not used WebStorm for any
+  development**, and `WEBSTORM_LOG.md` is still blank for the user.

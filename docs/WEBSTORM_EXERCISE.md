@@ -4,10 +4,12 @@ This exercise uses WebStorm, the JetBrains tool for this project. Do it yourself
 Then write down what you actually did in [`../WEBSTORM_LOG.md`](../WEBSTORM_LOG.md).
 That log becomes the honest source for the "Tooling Explanation" in the submission.
 
-> **Status:** Claude wrote this exercise and the `.run/` configurations but did
-> not open them in WebStorm. WebStorm was not found in `C:\Program Files\JetBrains`
-> or `%LOCALAPPDATA%\Programs` on this machine. If a step does not match your
-> WebStorm version, follow what WebStorm shows you and note the difference in the log.
+> **Status:** Claude wrote this exercise and the `.run/` configurations. On
+> 2026-12-17 Claude installed WebStorm 2026.3.2 (build 263.9005.87, installer
+> checksum and JetBrains signature verified) and opened this folder in it. It
+> stopped at the User Agreement. Nothing past that screen has been checked,
+> including whether the `.run/` configs load. If a step does not match what
+> WebStorm shows you, follow WebStorm and note the difference in the log.
 
 Keyboard shortcuts below use the default Windows keymap. You can also use the menus.
 
@@ -22,8 +24,11 @@ Keyboard shortcuts below use the default Windows keymap. You can also use the me
 
 ## 0. Setup (one time)
 
-1. Install WebStorm. JetBrains Toolbox is one option. The hackathon gives
-   registrants an All Products Pack code; check that the license you use covers this work.
+1. **Done:** WebStorm 2026.3.2 is installed at
+   `C:\Program Files\JetBrains\WebStorm 2026.3.2` (Start menu: *JetBrains →
+   WebStorm 2026.3.2*). On first launch, read and accept the User Agreement,
+   then sign in or activate a license yourself. The hackathon gives
+   registrants an All Products Pack code. Check that the license you use covers this work.
 2. **File → Open…** and choose the `EchoLane` folder. Trust the project when WebStorm asks.
 3. When WebStorm offers to run `npm install`, accept. Or open the built-in
    Terminal (`Alt+F12`) and run `npm install`.
