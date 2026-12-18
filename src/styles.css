@@ -49,6 +49,16 @@ h1 {
 }
 h2 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 48px); }
 
+#demo {
+  display: block;
+  height: clamp(120px, 27vh, 300px);
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+}
+.steps li { transition: color 0.2s; color: var(--dim); }
+.steps li.active { color: var(--text); }
 .steps { text-align: left; margin: 0 auto 12px; max-width: 520px; font-size: clamp(16px, 2.4vw, 22px); line-height: 1.5; }
 .steps b { color: var(--cue); }
 .tag { color: var(--dim); font-size: clamp(14px, 2vw, 18px); }
@@ -112,3 +122,8 @@ tr.fresh td { color: var(--good); animation: flash 1.2s ease-out 3; }
 @keyframes flash { 50% { color: var(--cue); } }
 body.board footer { margin-top: 18px; font-size: 14px; }
 @media (max-width: 700px) { body.board main { grid-template-columns: 1fr; } }
+@media (max-height: 620px) { #demo { display: none; } .steps li { color: var(--text); } }
+@media (prefers-reduced-motion: reduce) {
+  tr.fresh td { animation: none; }
+  .steps li { transition: none; }
+}

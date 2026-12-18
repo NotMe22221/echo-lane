@@ -86,7 +86,7 @@ by accuracy, then by average pick time.
 
 ## Testing
 
-Vitest, 51 tests: deterministic generation (including a pinned snapshot),
+Vitest, 54 tests: deterministic generation (including a pinned snapshot),
 fairness over 300 seeds × 6 levels, crossing geometry, on-screen bounds,
 scoring maths, phase timing, repeated clicks, timeouts, 30 s session length,
 practice mode, the storage edge cases (corrupt, full or blocked storage, day

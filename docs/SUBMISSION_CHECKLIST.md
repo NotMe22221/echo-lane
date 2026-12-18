@@ -67,5 +67,5 @@ one of those tools, and write about that.
 - [ ] Push the latest commits, then reload the repo page; check that the Actions deploy is green
 - [ ] Demo link opens in a private window, and a full session plays
 - [ ] The YouTube link plays while logged out
-- [ ] Every number in the description and video is still true (test count is 51 as of 2026-12-17)
+- [ ] Every number in the description and video is still true (test count is 54 as of 2026-12-17)
 - [ ] `WEBSTORM_LOG.md` filled in, and the README "JetBrains tooling" section written from it

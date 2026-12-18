@@ -1,4 +1,5 @@
 import { RoundEngine, type EngineEvent } from './core/engine';
+import { mixSeed } from './core/rng';
 import type { Vec } from './core/paths';
 import type { SessionSummary } from './core/scoring';
 import type { FrameHost } from './platform/frameLoop';
@@ -8,6 +9,12 @@ import type { ScoreStore } from './platform/scoreStore';
 import type { ToneKind } from './platform/tones';
 
 export type Screen = 'attract' | 'playing' | 'results';
+
+/** The attract-screen demo: a slow practice round that picks the original itself. */
+export const DEMO_OVERRIDES = { replayMs: 1_200, dotRadius: 40 } as const;
+/** How long the demo "thinks" before picking, and the pause before the next demo round. */
+export const DEMO_PICK_MS = 900;
+export const DEMO_PAUSE_MS = 900;
 
 export interface ResultsInfo {
   practice: boolean;
@@ -53,6 +60,13 @@ export class BoothApp {
   resetCount = 0;
   /** Wall-clock-free animation time for attract-screen visuals. */
   clockMs = 0;
+  /**
+   * Self-playing demo round shown on the attract screen. Display only: it
+   * never saves, scores, posts status or plays tones.
+   */
+  demo: RoundEngine | null = null;
+  demoRounds = 0;
+  private demoPauseMs = 0;
 
   private readonly loop: FrameLoop;
   private readonly seedSource: () => number;
@@ -74,6 +88,7 @@ export class BoothApp {
 
   startSession(): boolean {
     if (this.screen !== 'attract') return false;
+    this.demo = null;
     this.player = this.deps.store.nextPlayerNumber();
     this.engine = new RoundEngine(this.seedSource(), 'session');
     this.results = null;
@@ -84,6 +99,7 @@ export class BoothApp {
 
   startPractice(): boolean {
     if (this.screen !== 'attract') return false;
+    this.demo = null;
     this.player = null;
     this.engine = new RoundEngine(this.seedSource(), 'practice');
     this.results = null;
@@ -107,6 +123,8 @@ export class BoothApp {
     const aborted = this.screen === 'playing' && this.engine?.mode === 'session';
     if (aborted && this.player !== null) this.deps.store.releasePlayerNumber(this.player);
     this.engine = null;
+    this.demo = null;
+    this.demoPauseMs = DEMO_PAUSE_MS; // next demo round starts on the first attract frame
     this.results = null;
     this.player = null;
     this.resultsMs = 0;
@@ -122,7 +140,9 @@ export class BoothApp {
   /** Exposed for tests; the frame loop calls it in the browser. */
   readonly frame = (dtMs: number): void => {
     this.clockMs += Math.max(0, Math.min(dtMs, 250));
-    if (this.screen === 'playing' && this.engine) {
+    if (this.screen === 'attract') {
+      this.stepDemo(dtMs);
+    } else if (this.screen === 'playing' && this.engine) {
       this.handle(this.engine.update(dtMs));
     } else if (this.screen === 'results') {
       this.resultsMs += Math.max(0, Math.min(dtMs, 250));
@@ -134,6 +154,23 @@ export class BoothApp {
     }
     this.deps.view.draw(this);
   };
+
+  private stepDemo(dtMs: number): void {
+    const dt = Math.max(0, Math.min(dtMs, 250));
+    if (!this.demo) {
+      this.demoPauseMs += dt;
+      if (this.demoPauseMs < DEMO_PAUSE_MS && this.demoRounds > 0) return;
+      this.demoPauseMs = 0;
+      this.demoRounds += 1;
+      this.demo = new RoundEngine(mixSeed(0xec0a7e, this.demoRounds), 'practice', DEMO_OVERRIDES);
+      this.demo.start(); // events ignored: the demo is silent and never posts status
+      return;
+    }
+    const d = this.demo;
+    d.update(dt);
+    if (d.phase === 'guess' && d.phaseMs >= DEMO_PICK_MS) d.pick(d.dotPositions()[d.plan.targetId]);
+    if (d.phase === 'done') this.demo = null;
+  }
 
   private handle(events: EngineEvent[]): void {
     const tones = this.deps.tones;

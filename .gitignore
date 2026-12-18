@@ -7,3 +7,9 @@ coverage/
 .idea/workspace.xml
 .idea/usage.statistics.xml
 .idea/shelf/
+
+# Demo video build (large media stays out of git)
+video/capture/
+video/*.mp4
+video/hf/node_modules/
+video/hf/renders/

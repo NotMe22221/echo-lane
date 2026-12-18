@@ -4,6 +4,13 @@
 
 A 30-second booth game about one skill: **keep your eyes on one target.**
 
+![A correct pick in Echo Lane: the original dot gets a green check and a burst, a STREAK x2 bonus label, and an orange line replaying its real path](docs/media/echo-lane-replay.jpg)
+
+**Who it's for:** esports event booths that need a game a stranger understands in
+five seconds, finishes in 30, and that resets itself for the next person, offline.
+The skill it trains is tracking one target through identical decoys, the same
+attention a player uses to follow one opponent through a team fight.
+
 A ring marks the original dot. The ring vanishes, identical dots stream along
 lanes and cross paths, then everything freezes. Click or tap the original. A
 half-second replay shows where it really went. Every correct pick makes the
@@ -20,7 +27,7 @@ Requires Node.js 22.12+ (Vitest 5 needs it; developed on Node 24.18).
 ```powershell
 npm install
 npm run dev        # http://localhost:5173/  (game)  and /board.html (leaderboard)
-npm test           # 51 Vitest tests
+npm test           # 54 Vitest tests
 npm run build      # type-check, then build into dist/
 npm run preview    # serve dist/ on http://localhost:4173/
 ```
@@ -80,13 +87,14 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 - [Deployment and booth setup](docs/DEPLOYMENT.md)
 - [Open-source license checklist](docs/LICENSE_CHECKLIST.md)
 - [90-second demo video outline](docs/DEMO_VIDEO_OUTLINE.md)
+- [Judging review: honest self-scoring against the criteria](docs/JUDGING_REVIEW.md)
 - [AI use log](AI_USE_LOG.md)
 
 ## Status: verified vs. not verified
 
 | Item | Status |
 |---|---|
-| `npm test`: 51 tests (deterministic paths, fairness over many seeds, scoring, repeated clicks, timeouts, 20 resets without duplicate timers, storage, tab messaging) | ✅ Passing (run by Claude, 2026-12-17) |
+| `npm test`: 54 tests (deterministic paths, fairness over many seeds, scoring, repeated clicks, timeouts, 20 resets without duplicate timers, storage, tab messaging, the silent attract demo) | ✅ Passing (run by Claude, 2026-12-17) |
 | Ships with no demo data: a fresh browser shows an empty board and no daily best | ✅ Checked by Claude in a never-visited origin, 2026-12-17 |
 | `npm run build` | ✅ Succeeds. Output uses relative paths and contains no external URLs. |
 | Built game in a Chromium-based browser via `vite preview` | ✅ Smoke-tested by Claude: full session, results, live board in a second tab, phone-size practice, no console errors. Picks were scripted, not human. |
@@ -98,6 +106,21 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 | Public repo with MIT license detected | ✅ https://github.com/NotMe22221/echo-lane (pushed at your request on 2026-12-17; later local commits may not be pushed yet) |
 | Public demo on GitHub Pages | ✅ https://notme22221.github.io/echo-lane/ deployed by the `pages.yml` workflow (tests + build + deploy) on 2026-12-17. Claude played a full session there; the board tab updated live and there were no console errors. |
 | YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
+
+## Game feel and accessibility
+
+- **Attract demo:** while nobody is playing, a small demo inside the start panel
+  plays a slow round by itself: ring, crossing, freeze, pick, replay. The
+  three instruction lines light up in step. It never saves, scores, plays sound
+  or posts to the leaderboard (tested).
+- **Feedback:** a correct pick gets a green check badge, a shockwave and sparks,
+  plus a streak label from two in a row. A miss flashes the arena edge red with
+  a short shake. The original dot is marked by a green ring and your pick by a
+  red X, so results never rely on colour alone.
+- **Reduced motion:** with the OS "reduce motion" setting on, the lanes stop
+  scrolling and there is no shake or particle burst.
+- Mouse, touch and keyboard (`Space`, `P`, `M`, `Esc`) for everything except
+  the pick itself, which is a point-and-tap by design.
 
 ## Known limitations
 

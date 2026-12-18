@@ -205,3 +205,48 @@ describe('session flow', () => {
     expect(tones.slice(0, 4)).toEqual(['cue', 'go', 'freeze', 'correct']);
   });
 });
+
+describe('attract-screen demo', () => {
+  it('plays rounds by itself and always picks the original', () => {
+    const { app, host } = makeApp();
+    app.boot();
+    let picks = 0;
+    for (let i = 0; i < 2000; i++) {
+      host.step(16);
+      const o = app.demo?.lastOutcome;
+      if (o) {
+        expect(o.correct).toBe(true);
+        picks++;
+      }
+    }
+    expect(app.demoRounds).toBeGreaterThanOrEqual(3);
+    expect(picks).toBeGreaterThan(0);
+    expect(host.pending.size).toBe(1);
+  });
+
+  it('never saves, scores, sounds or posts anything', () => {
+    const { app, host, kv, store, tones } = makeApp();
+    app.boot();
+    const before = new Map(kv.data);
+    host.run(30_000);
+    expect(app.demoRounds).toBeGreaterThanOrEqual(3);
+    expect(new Map(kv.data)).toEqual(before);
+    expect(store.list()).toEqual([]);
+    expect(tones).toEqual([]);
+  });
+
+  it('stops when a player starts and restarts fresh after a reset', () => {
+    const { app, host } = makeApp();
+    app.boot();
+    host.run(1_000);
+    expect(app.demo).not.toBeNull();
+    app.startSession();
+    expect(app.demo).toBeNull();
+    host.run(1_000);
+    expect(app.demo).toBeNull();
+    app.reset();
+    host.run(100);
+    expect(app.demo).not.toBeNull();
+    expect(host.pending.size).toBe(1);
+  });
+});

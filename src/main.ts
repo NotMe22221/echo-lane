@@ -4,7 +4,7 @@ import { browserFrameHost } from './platform/frameLoop';
 import { LiveChannel } from './platform/liveChannel';
 import { KEY_PREFIX, ScoreStore, browserStore, formatPlayer } from './platform/scoreStore';
 import { Tones } from './platform/tones';
-import { computeViewport, drawFrame, toArena, type Viewport } from './render/draw';
+import { computeViewport, drawDemo, drawFrame, toArena, type DrawOptions, type Viewport } from './render/draw';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -13,6 +13,13 @@ const ctx = canvas.getContext('2d')!;
 const attract = $('attract');
 const results = $('results');
 const soundBtn = $<HTMLButtonElement>('sound');
+const demoCanvas = $<HTMLCanvasElement>('demo');
+const demoCtx = demoCanvas.getContext('2d')!;
+const stepItems = [...$('steps').querySelectorAll('li')];
+
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const drawOpts: DrawOptions = { reducedMotion: motionQuery.matches };
+motionQuery.addEventListener('change', () => (drawOpts.reducedMotion = motionQuery.matches));
 
 const kv = browserStore();
 const store = new ScoreStore(kv);
@@ -21,6 +28,7 @@ const SOUND_KEY = `${KEY_PREFIX}:sound`;
 const tones = new Tones(kv.getItem(SOUND_KEY) !== 'off');
 
 let vp: Viewport = computeViewport(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
+let demoVp: Viewport = computeViewport(1, 1, 1, false);
 function resize(): void {
   const dpr = window.devicePixelRatio || 1;
   vp = computeViewport(window.innerWidth, window.innerHeight, dpr);
@@ -28,6 +36,23 @@ function resize(): void {
   canvas.height = Math.round(window.innerHeight * dpr);
   canvas.style.width = `${window.innerWidth}px`;
   canvas.style.height = `${window.innerHeight}px`;
+  sizeDemo();
+}
+/** The demo canvas follows its CSS box (hidden on short screens). */
+function sizeDemo(): void {
+  const dpr = window.devicePixelRatio || 1;
+  const w = demoCanvas.clientWidth;
+  const h = demoCanvas.clientHeight;
+  if (w === 0 || h === 0) return;
+  demoVp = computeViewport(w, h, dpr, false);
+  demoCanvas.width = Math.round(w * dpr);
+  demoCanvas.height = Math.round(h * dpr);
+}
+let activeStep = -1;
+function highlightStep(i: number): void {
+  if (i === activeStep) return;
+  activeStep = i;
+  stepItems.forEach((li, k) => li.classList.toggle('active', k === i));
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -40,6 +65,7 @@ const view: BoothView = {
     document.body.dataset.screen = screen;
     lastCountdown = -1;
     if (screen === 'attract') {
+      sizeDemo();
       const best = store.highScore();
       $('daily-best').textContent = best
         ? `Today's best: ${best.score} by ${formatPlayer(best.player)} (${pct(best.accuracy)} accuracy)`
@@ -61,7 +87,12 @@ const view: BoothView = {
     }
   },
   draw(app: BoothApp) {
-    drawFrame(ctx, vp, app);
+    drawFrame(ctx, vp, app, drawOpts);
+    if (app.screen === 'attract' && demoCanvas.clientWidth > 0) {
+      drawDemo(demoCtx, demoVp, app.demo, app.clockMs, drawOpts);
+      const ph = app.demo?.phase;
+      highlightStep(ph === 'cue' ? 0 : ph === 'shuffle' ? 1 : ph ? 2 : -1);
+    }
     if (app.screen === 'results' && app.engine) {
       const left = Math.ceil((app.engine.cfg.resultsIdleMs - app.resultsMs) / 1000);
       if (left !== lastCountdown) {
