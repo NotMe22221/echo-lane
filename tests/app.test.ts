@@ -124,6 +124,24 @@ describe('session flow', () => {
     expect(store.list()).toHaveLength(1);
   });
 
+  it('an aborted session gives its player number to the next person', () => {
+    const { app, host, store } = makeApp();
+    app.boot();
+    app.startSession();
+    expect(app.player).toBe(1);
+    host.run(2_000);
+    app.reset(); // staff pressed Esc mid-session
+    app.startSession();
+    expect(app.player).toBe(1);
+    playFullSession(app, host);
+    app.reset(); // reset from results keeps the finished number
+    app.startPractice();
+    app.reset(); // practice never takes a number
+    app.startSession();
+    expect(app.player).toBe(2);
+    expect(store.list().map((e) => e.player)).toEqual([1]);
+  });
+
   it('repeated Play presses start only one session', () => {
     const { app, store } = makeApp();
     app.boot();

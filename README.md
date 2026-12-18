@@ -18,7 +18,7 @@ Requires Node.js 22.12+ (Vitest 5 needs it; developed on Node 24.18).
 ```powershell
 npm install
 npm run dev        # http://localhost:5173/  (game)  and /board.html (leaderboard)
-npm test           # 49 Vitest tests
+npm test           # 51 Vitest tests
 npm run build      # type-check, then build into dist/
 npm run preview    # serve dist/ on http://localhost:4173/
 ```
@@ -71,7 +71,9 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 
 ## Docs
 
+- [Submission checklist](docs/SUBMISSION_CHECKLIST.md): every rule and brief requirement, with its evidence
 - [Methodology](docs/METHODOLOGY.md): approach, fairness rules and scoring maths
+- [Key functions explained, with a quiz](docs/KEY_FUNCTIONS.md)
 - [WebStorm debugging exercise](docs/WEBSTORM_EXERCISE.md) and [your log](WEBSTORM_LOG.md)
 - [Deployment and booth setup](docs/DEPLOYMENT.md)
 - [Open-source license checklist](docs/LICENSE_CHECKLIST.md)
@@ -82,7 +84,8 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 
 | Item | Status |
 |---|---|
-| `npm test`: 49 tests (deterministic paths, fairness over many seeds, scoring, repeated clicks, timeouts, 20 resets without duplicate timers, storage, tab messaging) | ✅ Passing (run by Claude, 2026-12-17) |
+| `npm test`: 51 tests (deterministic paths, fairness over many seeds, scoring, repeated clicks, timeouts, 20 resets without duplicate timers, storage, tab messaging) | ✅ Passing (run by Claude, 2026-12-17) |
+| Ships with no demo data: a fresh browser shows an empty board and no daily best | ✅ Checked by Claude in a never-visited origin, 2026-12-17 |
 | `npm run build` | ✅ Succeeds. Output uses relative paths and contains no external URLs. |
 | Built game in a Chromium-based browser via `vite preview` | ✅ Smoke-tested by Claude: full session, results, live board in a second tab, phone-size practice, no console errors. Picks were scripted, not human. |
 | Human play test, fun and difficulty tuning | ⚠️ **Not done** |
@@ -90,7 +93,8 @@ docs/           methodology, deployment, license checklist, demo outline, WebSto
 | Firefox / Safari, real touch device, real second monitor, network unplugged | ⚠️ **Not tested** |
 | Long soak run (hours) on booth hardware | ⚠️ **Not tested** (the 20-reset test is the only stress check) |
 | Generated tones (audible) | ⚠️ **Not listened to** |
-| Public repo, deployment, YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
+| Public repo with MIT license detected | ✅ https://github.com/NotMe22221/echo-lane (pushed at your request on 2026-12-17; later local commits may not be pushed yet) |
+| Public demo deployment, YouTube video, Devpost submission | ⚠️ **Not done.** Instructions only. |
 
 ## Known limitations
 

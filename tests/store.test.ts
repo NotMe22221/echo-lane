@@ -31,6 +31,16 @@ describe('daily score store', () => {
     expect(store.list('2026-12-17')).toHaveLength(3);
   });
 
+  it('only the latest player number can be released', () => {
+    const store = new ScoreStore(new MemoryStore(), () => new Date(2026, 11, 17));
+    expect(store.nextPlayerNumber()).toBe(1);
+    expect(store.nextPlayerNumber()).toBe(2);
+    store.releasePlayerNumber(1); // not the latest: ignored
+    expect(store.nextPlayerNumber()).toBe(3);
+    store.releasePlayerNumber(3);
+    expect(store.nextPlayerNumber()).toBe(3);
+  });
+
   it('survives corrupt or foreign data', () => {
     const kv = new MemoryStore();
     const store = new ScoreStore(kv, () => new Date(2026, 11, 17));

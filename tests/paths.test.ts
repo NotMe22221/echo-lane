@@ -90,17 +90,24 @@ describe('fairness across many seeds', () => {
 
   it('dots stay on screen during the whole shuffle', () => {
     const r = DEFAULT_CONFIG.dotRadius;
+    // Track the extremes and assert once: tens of thousands of separate
+    // expect() calls made this test slow enough to time out on a busy machine.
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     for (const seed of seeds.slice(0, 60)) {
       const plan = planRound(seed, 8);
       for (let s = 0; s <= 100; s++) {
         for (const p of positionsAt(plan, s / 100)) {
-          expect(p.x).toBeGreaterThanOrEqual(r);
-          expect(p.x).toBeLessThanOrEqual(ARENA_W - r);
-          expect(p.y).toBeGreaterThanOrEqual(r);
-          expect(p.y).toBeLessThanOrEqual(ARENA_H - r);
+          minX = Math.min(minX, p.x);
+          maxX = Math.max(maxX, p.x);
+          minY = Math.min(minY, p.y);
+          maxY = Math.max(maxY, p.y);
         }
       }
     }
+    expect(minX).toBeGreaterThanOrEqual(r);
+    expect(maxX).toBeLessThanOrEqual(ARENA_W - r);
+    expect(minY).toBeGreaterThanOrEqual(r);
+    expect(maxY).toBeLessThanOrEqual(ARENA_H - r);
   });
 
   it('never needs the easy fallback layout, even at top speed', () => {

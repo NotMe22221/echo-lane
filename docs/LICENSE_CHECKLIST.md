@@ -19,8 +19,8 @@ rules page. This is not legal advice. Tick the boxes yourself.
 - [x] `LICENSE` file is MIT. GitHub detects MIT from the standard text.
 - [ ] **Decide the copyright holder line.** It currently reads
       "Echo Lane contributors". Replace it with your name if you prefer.
-- [ ] After pushing, confirm the license shows in the GitHub About sidebar.
-- [ ] `package.json` `"license": "MIT"` matches.
+- [x] After pushing, GitHub detects the license as MIT (checked with the GitHub API on 2026-12-17). Glance at the About sidebar yourself too.
+- [x] `package.json` `"license": "MIT"` matches.
 
 ## What ships in the build (`dist/`)
 

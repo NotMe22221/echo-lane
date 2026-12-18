@@ -1,8 +1,9 @@
 # Deployment and booth setup
 
-> **None of this has been run.** No repository has been pushed and no site has
-> been deployed. The steps below are instructions for you. The only things
-> verified are `npm run build` and serving `dist/` locally with `vite preview`.
+> **Status:** the public repo exists (https://github.com/NotMe22221/echo-lane).
+> **No site has been deployed.** The steps below are instructions for you. The
+> only things verified are `npm run build` and serving `dist/` locally with
+> `vite preview`.
 
 ## A. Offline booth laptop (the main target)
 
@@ -34,7 +35,7 @@ static host works, because `vite.config.ts` uses `base: './'` and every asset pa
 
 ### GitHub Pages (via Actions)
 
-1. Create a **public** GitHub repository and push the project yourself.
+1. Done: the public repository exists. Push any newer local commits first (`git push`).
 2. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Add `.github/workflows/pages.yml` with the content below, then commit and push.
    This file is not created in the repo for you, so that nothing deploys by accident.

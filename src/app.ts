@@ -98,9 +98,14 @@ export class BoothApp {
     this.handle(this.engine.pick(p));
   }
 
-  /** Back to a clean attract screen. Unfinished sessions are discarded, never saved. */
+  /**
+   * Back to a clean attract screen. Unfinished sessions are discarded, never
+   * saved, and their player number is handed to the next person.
+   */
   reset(): void {
     this.loop.stop();
+    const aborted = this.screen === 'playing' && this.engine?.mode === 'session';
+    if (aborted && this.player !== null) this.deps.store.releasePlayerNumber(this.player);
     this.engine = null;
     this.results = null;
     this.player = null;

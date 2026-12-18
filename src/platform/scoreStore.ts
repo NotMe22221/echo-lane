@@ -80,6 +80,18 @@ export class ScoreStore {
     return next;
   }
 
+  /**
+   * Give back a number from an aborted session so the next player gets it
+   * and the daily sequence has no gaps. Only the most recent number can be
+   * given back; anything else is left alone.
+   */
+  releasePlayerNumber(player: number): void {
+    const key = counterKey(this.today());
+    if (Number.parseInt(this.kv.getItem(key) ?? '0', 10) === player) {
+      this.safeSet(key, String(player - 1));
+    }
+  }
+
   /** Save a finished session. Returns its 1-based rank today. */
   record(player: number, summary: SessionSummary): { entry: ScoreEntry; rank: number; isDailyBest: boolean } {
     const day = this.today();

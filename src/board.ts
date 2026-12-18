@@ -1,5 +1,5 @@
 import './styles.css';
-import { KEY_PREFIX, ScoreStore, browserStore, formatPlayer, type ScoreEntry } from './platform/scoreStore';
+import { KEY_PREFIX, ScoreStore, browserStore, dayKey, formatPlayer, type ScoreEntry } from './platform/scoreStore';
 import { LIVE_STATUS_KEY, LiveChannel, isLiveMessage, type LiveMessage } from './platform/liveChannel';
 
 /**
@@ -50,6 +50,13 @@ function renderScores(): void {
 function renderStatus(): void {
   const s = lastStatus;
   if (!s) return;
+  // A status left over from an earlier day would name a player who is not on
+  // today's board; treat it as "no game tab yet".
+  if (dayKey(new Date(s.at)) !== store.today()) {
+    $('now-status').textContent = 'Waiting for the game tab…';
+    $('now-detail').textContent = '';
+    return;
+  }
   const who = s.player !== null ? formatPlayer(s.player) : 'Someone';
   const ageS = Math.round((Date.now() - s.at) / 1000);
   const text: Record<typeof s.status, string> = {

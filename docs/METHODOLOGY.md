@@ -74,7 +74,7 @@ by accuracy, then by average pick time.
   Taps on empty space are also ignored, so they cost nothing.
 - **Clean handover.** The results screen shows score, accuracy and rank, then
   resets itself after 15 s. Staff can press `Esc` at any time. Unfinished
-  sessions are never saved.
+  sessions are never saved, and their player number goes to the next person.
 - **Leaderboard on a second monitor, offline.** Scores live in
   `localStorage`, keyed by local date, so the daily high score resets at
   midnight. Players get anonymous numbers (`P-001`, `P-002`, …) that restart
@@ -86,7 +86,7 @@ by accuracy, then by average pick time.
 
 ## Testing
 
-Vitest, 49 tests: deterministic generation (including a pinned snapshot),
+Vitest, 51 tests: deterministic generation (including a pinned snapshot),
 fairness over 300 seeds × 6 levels, crossing geometry, on-screen bounds,
 scoring maths, phase timing, repeated clicks, timeouts, 30 s session length,
 practice mode, the storage edge cases (corrupt, full or blocked storage, day

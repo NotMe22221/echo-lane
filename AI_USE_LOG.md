@@ -29,7 +29,7 @@ What it did:
   tests (1 and 3 failures), then restored the code.
 
 Verified by the agent (commands it ran itself):
-- `npm test`: 49/49 passing, run several times.
+- `npm test`: 49/49 passing, run several times. (Later 51/51, see the last entry.)
 - `npm run build`: type-check plus Vite build succeed. `dist/` has relative
   paths only and no external URLs.
 - A smoke test in Claude's built-in browser (Chromium-based) against
@@ -49,5 +49,36 @@ Not done or not verified:
   machine. The `.run/*.run.xml` configs have not been opened in WebStorm.
 - Not tested: Firefox or Safari, real touch hardware, a real second monitor, a
   booth with the network unplugged, or long soak runs (hours) on real hardware.
-- Nothing was pushed, deployed, published or submitted, and no accounts were created.
+- Nothing was deployed, published or submitted, and no accounts were created. Later the same day, at the user's request, the repo was created public on GitHub (NotMe22221/echo-lane) and pushed.
 - Generated tones were not listened to.
+
+## 2026-12-17 (later): git and GitHub, at the user's request
+
+- Ran `git init` and made the first commit. The author is the signed-in GitHub
+  account's name and noreply email, set for this repo only.
+- Created the public repo `NotMe22221/echo-lane` with `gh` and pushed `main`.
+  GitHub detects the MIT license.
+
+## 2026-12-17 (later): pre-submission review (Claude Code)
+
+- **No demo data.** Confirmed that no shipped code seeds scores, leaderboard
+  entries or player numbers; storage writes happen only when a real session
+  starts or ends. A never-visited origin (`localhost:4174`) showed an empty
+  board, no daily best and no storage keys.
+- **Clean-storage play-through.** Using `vite preview` in Claude's built-in
+  browser, ran practice, "Play for real", a full scored session with a
+  deliberate miss, Next player, and `Esc` mid-session. The leaderboard tab
+  updated live. Picks were scripted pointer events.
+- **Timing caveat.** The browser pane was hidden during this run, so animation
+  frames were throttled and the game clock ran slower than real time. By
+  design the game pauses with frames, so the logic was checked, but no timing
+  or feel was.
+- **Fixes:**
+  1. Aborting a session with `Esc` used up a player number, leaving gaps in
+     the daily sequence. The number is now handed to the next player (2 new tests).
+  2. The leaderboard could show a "now at the booth" status left over from a
+     previous day. It now ignores stale-day status.
+  3. The "dots stay on screen" test took 2–3 s and timed out once while the
+     machine was busy. It now checks the same bounds in about 25 ms.
+- Wrote `docs/SUBMISSION_CHECKLIST.md` and `docs/KEY_FUNCTIONS.md`.
+- 51/51 tests pass and the build passes. Not pushed.
